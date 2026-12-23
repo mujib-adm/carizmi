@@ -34,6 +34,8 @@ public final class ReferenceConstants {
         public static final String TRANSPORTATION = "03";
         public static final String EVENT = "04";
         public static final String OTHER = "05";
+        public static final String FUNERAL_ASSISTANCE = "06";
+        public static final String MEDICAL_SUPPORT = "07";
     }
 
 }

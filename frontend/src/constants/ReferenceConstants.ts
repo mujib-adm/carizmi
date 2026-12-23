@@ -28,6 +28,8 @@ export const ReferenceConstants = {
     TRANSPORTATION: '03',
     EVENT: '04',
     OTHER: '05',
+    FUNERAL_ASSISTANCE: '06',
+    MEDICAL_SUPPORT: '07',
   },
 };
 

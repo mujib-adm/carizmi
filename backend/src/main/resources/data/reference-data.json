@@ -89,6 +89,18 @@
             "display": "Other",
             "constant": "OTHER",
             "active": true
+        },
+        {
+            "code": "06",
+            "display": "Funeral Assistance",
+            "constant": "FUNERAL_ASSISTANCE",
+            "active": true
+        },
+        {
+            "code": "07",
+            "display": "Medical Support",
+            "constant": "MEDICAL_SUPPORT",
+            "active": true
         }
     ]
 }
