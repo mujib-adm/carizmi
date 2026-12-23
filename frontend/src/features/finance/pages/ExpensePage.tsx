@@ -41,10 +41,21 @@ export default function ExpensePage() {
 
   // Ref Data
   const { getReference, toDisplay } = useReference();
-  const categories = getReference(ReferenceConstants.EXPENSE_CATEGORY.NAME).map((r) => ({
-    value: r.referenceCode || '',
-    label: r.referenceDisplay || '',
-  }));
+  const categories = useMemo(
+    () =>
+      getReference(ReferenceConstants.EXPENSE_CATEGORY.NAME)
+        .map((r) => ({
+          value: r.referenceCode || '',
+          label: r.referenceDisplay || '',
+        }))
+        .sort((a, b) => {
+          const isAOther = a.value === ReferenceConstants.EXPENSE_CATEGORY.OTHER;
+          const isBOther = b.value === ReferenceConstants.EXPENSE_CATEGORY.OTHER;
+          if (isAOther === isBOther) return 0;
+          return isAOther ? 1 : -1;
+        }),
+    [getReference]
+  );
 
   const handleSearch = async () => {
     resetMessages();
