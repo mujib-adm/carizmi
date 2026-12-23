@@ -48,6 +48,7 @@ public class JwtService {
     public Claims getClaims(String token) {
         return Jwts.parser()
                 .verifyWith(Keys.hmacShaKeyFor(Base64.getDecoder().decode(secret)))
+                .zip().and()
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
