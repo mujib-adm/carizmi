@@ -69,7 +69,7 @@ const formatCurrency = (val?: number | null): string => {
 
 const renderEfficiencyBadge = (rate?: number | null) => {
   const value = rate ?? 0;
-  const isHealthy = value >= 80;
+  const isHealthy = value >= 99;
   const formattedPct = value.toFixed(1) === '100.0' ? '100%' : `${value.toFixed(1)}%`;
   return (
     <Tag
@@ -411,7 +411,7 @@ export default function AnnualReportPage() {
           <Progress
             percent={Math.min(val, 100)}
             size="small"
-            strokeColor={val >= 80 ? 'var(--priColor, #1e5631)' : '#f59e0b'}
+            strokeColor={val >= 99 ? 'var(--priColor, #1e5631)' : '#f59e0b'}
             showInfo={false}
             className={styles.efficiencyProgressBar}
           />
@@ -816,7 +816,7 @@ export default function AnnualReportPage() {
                             size="small"
                             strokeColor={
                               (report.complianceSummary?.combinedSummary
-                                ?.overallCollectionEfficiencyRate ?? 0) >= 80
+                                ?.overallCollectionEfficiencyRate ?? 0) >= 99
                                 ? 'var(--priColor, #1e5631)'
                                 : '#f59e0b'
                             }
